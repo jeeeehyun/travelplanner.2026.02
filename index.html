@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2026.02 남프랑스 미디어 팸투어</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary:#00C2FF; --bg:#F4F6FA; --card:#fff;
+  --text:#1A1D27; --text-sub:#8891A5; --text-light:#B4BAC8;
+  --border:#E8EBF3; --green:#6BCB77;
+  --shadow:0 2px 16px rgba(0,0,0,.07);
+  --r:16px; --rs:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:430px;margin:0 auto;overflow-x:hidden}
+
+/* HEADER */
+.hd{background:#fff;padding:0 20px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.hd-top{display:flex;align-items:center;justify-content:space-between;height:56px}
+.hd-title{font-size:18px;font-weight:700;line-height:1.2}
+.hd-sub{font-size:12px;color:var(--text-sub);margin-top:2px}
+
+/* TABS */
+.tabs{overflow-x:auto;scrollbar-width:none;display:flex;gap:8px;padding:12px 20px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:8px 16px 10px;border-radius:12px 12px 0 0;background:transparent;border:none;cursor:pointer;position:relative}
+.tab .dn{font-size:11px;color:var(--text-sub);font-weight:500;letter-spacing:.5px}
+.tab .dl{font-size:15px;font-weight:700;color:var(--text-sub);margin-top:1px}
+.tab .dd{font-size:10px;color:var(--text-light);margin-top:2px}
+.tab.on{background:var(--bg)}
+.tab.on .dl,.tab.on .dn{color:var(--primary)}
+.tab.on::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--primary);border-radius:3px 3px 0 0}
+
+/* MAIN */
+.main{padding:16px 16px 80px}
+.day{display:none}
+.day.on{display:block}
+.dh{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:0 4px}
+.badge{background:var(--primary);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.ddate{font-size:13px;color:var(--text-sub)}
+
+/* TIMELINE */
+.tl{position:relative}
+.tl-line{position:absolute;left:25px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--primary),var(--border));opacity:.25}
+.row{display:flex;margin-bottom:4px;animation:up .3s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.tc{width:50px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:14px}
+.tt{font-size:10px;font-weight:600;color:var(--text-sub);font-family:'DM Sans',sans-serif}
+.dot{width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--primary);margin-top:6px;flex-shrink:0;z-index:1}
+.dot.memo{border-color:#F59E0B}
+.dot.trans{border-color:var(--green)}
+.dot.hotel{border-color:#C084FC}
+.cc{flex:1;padding:6px 0 6px 8px}
+
+/* PLACE CARD */
+.pc{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.pc.hotel{border:1.5px solid #E9D5FF}
+
+/* MAP */
+.mw{position:relative;height:140px;overflow:hidden;background:#e8edf2}
+.mw iframe{width:100%;height:100%;border:none;display:block}
+.ml{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#eef1f6;gap:6px;z-index:1}
+.ms{width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mlt{font-size:11px;color:var(--text-sub)}
+.mf{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent);padding:18px 10px 8px;display:flex;align-items:center;justify-content:space-between;z-index:3;pointer-events:none}
+.mb{background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px}
+.mo{background:rgba(255,255,255,.92);color:#1a73e8;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;pointer-events:all;text-decoration:none}
+
+/* NOMAP HEADER */
+.nh{padding:10px 14px 8px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.nh.hotel{background:linear-gradient(135deg,#FAF5FF,#F3E8FF);border-bottom-color:#E9D5FF;border-radius:14px 14px 0 0}
+.nc{display:flex;align-items:center;gap:6px}
+.nc-em{font-size:16px}
+.nc-txt{font-size:11px;font-weight:600;color:var(--text-sub)}
+.nc-txt.hotel{color:#9333EA}
+.nb{background:#E8F4FF;color:#1a73e8;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;text-decoration:none}
+.nb.hotel{background:#F3E8FF;color:#9333EA}
+
+/* CARD BODY */
+.cb{padding:12px 14px 14px}
+.cn{font-size:15px;font-weight:700;line-height:1.3}
+.ca{font-size:11px;color:var(--text-light);margin-top:3px}
+.cm{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.chip{font-size:11px;color:var(--text-sub);background:var(--bg);padding:4px 8px;border-radius:20px;font-weight:500}
+.cnote{margin-top:8px;font-size:12px;color:var(--text-sub);background:#F8F9FD;border-radius:8px;padding:8px 10px;border-left:3px solid var(--primary);line-height:1.5}
+
+/* MEMO */
+.mc{background:linear-gradient(135deg,#fff9e6,#fff3c4);border-radius:var(--rs);padding:12px 14px;border:1px solid #FFE99A}
+.mh{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.mt2{font-size:13px;font-weight:700;color:#8B6914}
+.mb2{font-size:12px;color:#7A6020;line-height:1.6}
+
+/* TRANS */
+.trc{background:var(--card);border-radius:var(--rs);padding:12px 14px;border:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.tri{width:36px;height:36px;border-radius:10px;background:#E8FFF0;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.tri.mt{background:#EEE8FF}
+.trn{font-size:13px;font-weight:600}
+.trd{font-size:11px;color:var(--text-sub);margin-top:2px}
+.trdur{font-size:12px;font-weight:700;color:var(--green);font-family:'DM Sans',sans-serif}
+
+
+/* CONTACT DETAIL */
+.contact-card{align-items:flex-start}
+.contact-detail{font-size:12px;color:var(--text-sub);margin-top:3px;display:flex;align-items:center;gap:4px}
+.contact-val{color:var(--text);font-weight:500}
+.contact-val.emg{color:#EF4444;font-weight:700}
+.contact-card.emergency{border-left:3px solid #FEE2E2;background:linear-gradient(135deg,#fff,#fff9f9)}
+
+/* FLIGHT ROWS */
+.info-flight-row{display:flex;gap:12px;align-items:flex-start}
+.info-flight-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;flex-shrink:0;margin-top:2px}
+.info-flight-badge.out{background:#E8F4FF;color:#1a73e8}
+.info-flight-badge.in{background:#E8FFF0;color:#16A34A}
+.info-flight-item{font-size:12px;color:var(--text);margin-bottom:4px;font-family:'DM Sans',sans-serif;font-weight:500}
+
+/* CHECKLIST */
+.checklist-item{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;font-size:13px;color:var(--text);line-height:1.5}
+.check{flex-shrink:0;font-size:15px}
+
+/* LINKS */
+.link-item{margin-bottom:10px}
+.link-item a{color:var(--primary);text-decoration:none;font-size:13px;font-weight:500}
+
+/* BOTTOM NAV */
+.bot-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:200;padding-bottom:env(safe-area-inset-bottom,0)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 0 12px;border:none;background:transparent;cursor:pointer;color:var(--text-light);font-family:'Noto Sans KR',sans-serif;transition:color .15s}
+.nav-btn.on{color:var(--primary)}
+.nav-icon{font-size:20px}
+.nav-lbl{font-size:10px;font-weight:600;margin-top:3px}
+
+/* PAGE TITLES */
+.page-title{font-size:20px;font-weight:900;color:var(--text);margin-bottom:20px}
+.contact-section-title{font-size:12px;font-weight:700;color:var(--text-sub);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+
+/* CONTACT CARDS */
+.contact-card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.contact-avatar{width:44px;height:44px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.contact-info{flex:1}
+.contact-name{font-size:14px;font-weight:700;color:var(--text)}
+.contact-role{font-size:11px;color:var(--text-sub);margin-top:2px}
+.contact-tel{font-size:12px;color:var(--primary);margin-top:2px;font-weight:600}
+.contact-actions{display:flex;gap:8px}
+.c-btn{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none}
+.c-btn.call{background:#E8FFF0}
+.c-btn.map{background:#E8F4FF}
+
+/* FLIGHT CARD */
+.flight-card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:10px}
+.fl-row{display:flex;gap:10px;margin-bottom:6px;align-items:flex-start}
+.fl-label{font-size:11px;font-weight:700;color:var(--primary);min-width:32px;padding-top:1px}
+.fl-val{font-size:13px;color:var(--text);line-height:1.5}
+
+/* INFO CARDS */
+.info-card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+.info-card-header{font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.info-item{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.info-label{font-size:11px;font-weight:700;color:var(--primary);min-width:44px;flex-shrink:0;padding-top:1px}
+.info-val{font-size:13px;color:var(--text);line-height:1.5}
+.info-item2{font-size:13px;color:var(--text);line-height:1.6;margin-bottom:6px;padding-left:4px}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="hd-top">
+    <div>
+      <div class="hd-title">2026.02 남프랑스 미디어 팸투어 ✈️</div>
+      <div class="hd-sub">2026.02.26 – 03.02 &nbsp;·&nbsp; 5일</div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs" style="display:none"></div>
+</div>
+
+<div class="main" id="main"></div>
+
+<!-- 연락처 페이지 -->
+<div class="page" id="pageContacts" style="display:none;padding:16px 16px 80px;">
+  <div class="page-title">연락처</div>
+
+  <div class="contact-section-title">현지 담당자</div>
+
+  <div class="contact-card">
+    <div class="contact-avatar">🇰🇷</div>
+    <div class="contact-info">
+      <div class="contact-name">박지현</div>
+      <div class="contact-role">한국 측 담당자</div>
+      <div class="contact-detail">📞 <span class="contact-val">번호 입력 필요</span></div>
+      <div class="contact-detail">✉️ <span class="contact-val">이메일 입력 필요</span></div>
+    </div>
+    <a class="c-btn call" href="tel:+82">📞</a>
+  </div>
+
+  <div class="contact-card">
+    <div class="contact-avatar">🏛️</div>
+    <div class="contact-info">
+      <div class="contact-name">Selda Aktas</div>
+      <div class="contact-role">칸 시청 홍보 담당자</div>
+      <div class="contact-detail">📞 <span class="contact-val">번호 입력 필요</span></div>
+      <div class="contact-detail">✉️ <span class="contact-val">이메일 입력 필요</span></div>
+    </div>
+    <a class="c-btn call" href="tel:+33">📞</a>
+  </div>
+
+  <div class="contact-card">
+    <div class="contact-avatar">🗺️</div>
+    <div class="contact-info">
+      <div class="contact-name">Lucy Howard</div>
+      <div class="contact-role">앙티브 관광안내소 담당자</div>
+      <div class="contact-detail">📞 <span class="contact-val">+33 (0)6 47 34 98 37</span></div>
+      <div class="contact-detail">✉️ <span class="contact-val">이메일 입력 필요</span></div>
+    </div>
+    <a class="c-btn call" href="tel:+33647349837">📞</a>
+  </div>
+
+  <div class="contact-card">
+    <div class="contact-avatar">🍋</div>
+    <div class="contact-info">
+      <div class="contact-name">Joëlle Martin</div>
+      <div class="contact-role">망통 리비에라 관광안내소 담당자</div>
+      <div class="contact-detail">📞 <span class="contact-val">번호 입력 필요</span></div>
+      <div class="contact-detail">✉️ <span class="contact-val">이메일 입력 필요</span></div>
+    </div>
+    <a class="c-btn call" href="tel:+33">📞</a>
+  </div>
+
+</div>
+
+<!-- 안내사항 페이지 -->
+<div class="page" id="pageInfo" style="display:none;padding:16px 16px 80px;">
+  <div class="page-title">안내사항</div>
+
+  <div class="info-card">
+    <div class="info-card-header">✈️ 항공편</div>
+    <div class="info-flight-row">
+      <div class="info-flight-badge out">출국</div>
+      <div>
+        <div class="info-flight-item">AF267 &nbsp;인천 12:40 → 파리 19:00 (2/26)</div>
+        <div class="info-flight-item">AF7312 파리 21:00 → 니스 22:35 (2/26)</div>
+      </div>
+    </div>
+    <div class="info-flight-row" style="margin-top:10px">
+      <div class="info-flight-badge in">귀국</div>
+      <div>
+        <div class="info-flight-item">AF7301 니스 09:35 → 파리 11:15 (3/2)</div>
+        <div class="info-flight-item">AF264 &nbsp;파리 14:15 → 인천 (3/3 도착)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header">🏨 숙박</div>
+    <div class="info-item"><span class="info-label">2/26</span><span class="info-val">JW Marriott Cannes ★★★★★<br><span style="font-size:11px;color:var(--text-sub)">50 Blvd de la Croisette, Cannes</span></span></div>
+    <div class="info-item"><span class="info-label">2/27</span><span class="info-val">La Villa Porte d'Antibes & Spa ★★★★<br><span style="font-size:11px;color:var(--text-sub)">앙티브</span></span></div>
+    <div class="info-item"><span class="info-label">2/28<br>–<br>3/1</span><span class="info-val">Anantara Plaza Nice Hotel ★★★★★<br><span style="font-size:11px;color:var(--text-sub)">12 Avenue de Verdun, Nice</span></span></div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-header">📱 해시태그 정리</div>
+    <div class="link-item"><a href="https://www.instagram.com/cannesfrance" target="_blank">📸 @cannesfrance</a></div>
+    <div class="link-item"><a href="https://www.instagram.com/antibestourisme" target="_blank">📸 @antibestourisme</a></div>
+    <div class="link-item"><a href="https://www.instagram.com/explorenicecotedazur" target="_blank">📸 @explorenicecotedazur</a></div>
+    <div class="link-item"><a href="http://www.koreanstreetmarket.fr" target="_blank">🍜 Korean Street Market</a></div>
+  </div>
+</div>
+
+<!-- 하단 네비게이션 -->
+<nav class="bot-nav">
+  <button class="nav-btn on" id="nav-sch" onclick="navGo('sch')">
+    <span class="nav-icon">🗓</span>
+    <span class="nav-lbl">일정표</span>
+  </button>
+  <button class="nav-btn" id="nav-contacts" onclick="navGo('contacts')">
+    <span class="nav-icon">📋</span>
+    <span class="nav-lbl">연락처</span>
+  </button>
+  <button class="nav-btn" id="nav-info" onclick="navGo('info')">
+    <span class="nav-icon">💡</span>
+    <span class="nav-lbl">안내사항</span>
+  </button>
+</nav>
+
+<script>
+var SCH = {
+  start: '2026-02-26',
+  end:   '2026-03-02',
+  days: [
+    [ // Day 1
+      {t:'memo', time:'',      name:'공항 도착 안내',                         body:'2시간 30분 전 공항 도착 후 박지현 담당자에게 연락'},
+      {t:'trans',time:'12:40', icon:'✈️',  name:'인천공항 → 파리 샤를드골 출발',      body:'에어프랑스 AF267편',             dur:'약 12시간'},
+      {t:'trans',time:'19:00', icon:'📍',  name:'파리 샤를드골 공항 도착',            body:'입국 후 연결편 탑승 준비'},
+      {t:'trans',time:'21:00', icon:'✈️',  name:'파리 → 니스 출발',                  body:'에어프랑스 AF7312편',             dur:'1시간 35분'},
+      {t:'trans',time:'22:35', icon:'🚗',  name:'니스 코트다쥐르 공항 도착',           body:'공항 미팅 후 칸으로 이동'},
+      {t:'place',time:'', icon:'🏨',  name:'JW Marriott Cannes',               addr:'50 Boulevard de la Croisette, 06400 Cannes, France', cat:'숙소 ★★★★★', note:'칸 크루아제트 해변 바로 앞 5성급 호텔'}
+    ],
+    [ // Day 2
+      {t:'memo', time:'',      name:'호텔 체크아웃',                           body:'짐은 리셉션에 보관 후 일정 진행'},
+      {t:'trans',time:'09:00', icon:'🤝',  name:'메리어트 호텔 미팅 & 호텔 투어',     body:'담당자: Marie Charlotte Guilbaut (마리 샤를로트 지보)'},
+      {t:'trans',time:'10:00', icon:'🤝',  name:'칸 시청 홍보 담당자 미팅',           body:'호텔 로비 집합 후 도보 이동 <br> 담당자: Selda Aktas (셀다 악타)'},
+      {t:'trans',time:'',      icon:'🗺️', name:'칸 구시가지 탐방 시작',              body:'담당자와 함께 구시가지 투어'},
+      {t:'place',time:'',      icon:'🎨',  name:'말메종 현대아트센터  (La Malmaison)',                addr:'La Malmaison, 47 La Croisette, 06400 Cannes, France',              cat:'문화・예술'},
+      {t:'place',time:'',      icon:'🌍',  name:'세계 탐험 박물관  (Musée des Explorations du Monde)',                   addr:'Musée des Explorations du Monde, Place de la Castre, 06400 Cannes, France', cat:'박물관'},
+      {t:'place',time:'',      icon:'🎨',  name:'쉬케 데 아티스트 (Suquet des Artistes)', addr:'7 Rue du Suquet, 06400 Cannes, France',                   cat:'문화・예술'},
+      {t:'trans',time:'12:30', icon:'🍽️', name:'칸 구시가지 점심식사',               addr:'Le Suquet, 06400 Cannes, France',                                 cat:'음식점'},
+      {t:'trans',time:'14:00', icon:'🚗',  name:'앙티브 주앙레팽으로 이동',            body:'운전기사와 만남 후 출발',                        dur:'약 30분'},
+      {t:'place',time:'14:30', icon:'🏨',  name:'호텔 라 빌라 포르 드 앙티브 & 스파', addr:"La Villa Porte d'Antibes, Antibes, France",              cat:'숙소 ★★★★'},
+      {t:'trans',time:'15:00', icon:'🤝',  name:'앙티브 관광 안내사무소 담당자 미팅',   body:'호텔 로비 집합 후 다음 목적지까지 도보 이동'},
+      {t:'trans',time:'',      icon:'🗺️', name:'앙티브 구시가지 탐방 시작',           body:'보방 항구, 바다 절경 성곽길, 사프라니에 자유 지구 골목 탐방 | 수제 제본공방 아틀리에 플리에(Atelier Plié) 방문'},
+      {t:'place',time:'16:45', icon:'🖼️', name:'피카소 미술관 가이드 투어',           addr:'Musée Picasso, Place Mariéjol, 06600 Antibes, France',             cat:'박물관',      dur:'1시간', note:'백팩 반입 금지 | 피카소가 1946년 가을 그리말디 성에서 작업, 현재 미술관으로 운영'},
+      {t:'place',time:'17:45', icon:'🛠️', name:'카즈메이트 드 라 크레아시옹',         addr:'Casemates de la Création, 24 Bd d\'Aguillon, 06600 Antibes, France', cat:'갤러리/공방', dur:'30분', note:'시립 갤러리 | 화가·도예가·판화·유리공예 장인 작업실 운영'},
+      {t:'memo', time:'18:15', name:'호텔 복귀 및 자유 시간'},
+      {t:'trans',time:'19:20', icon:'🤝',  name:'루시 하워드 담당자와 만남',           body:'로비에서 집합 후 도보 이동'},
+      {t:'place',time:'19:30', icon:'🍽️',  name:'페르니 (FERNI) 저녁식사',           addr:'FERNI, Antibes, France',                                          cat:'음식점',       },
+      {t:'place',time:'',      icon:'🏨',  name:'라 빌라 포르 드 앙티브 & 스파',      addr:"La Villa Porte d'Antibes, Antibes, France",                       cat:'숙소 ★★★★',   hotel:true}
+    ],
+    [ // Day 3
+      {t:'memo', time:'',      name:'호텔 체크아웃',                           body:'짐은 호텔 리셉션에 보관'},
+      {t:'trans', time:'',     icon:'🗺️', name:'앙티브 마세나 광장 프로방스 재래시장 자유 방문', body:'호텔에서 도보 10분 | 가이드 없음 | 현지인과 관광객 모두에게 사랑받는 프로방스식 전통 시장'},
+      {t:'trans',time:'11:00', icon:'🚗',  name:'니스로 이동',                       body:'호텔 앞 픽업 | ⚠️ 택스리펀 여권 실물 챙기기', dur:'약 30분'},
+      {t:'place',time:'11:30', icon:'🛍️', name:'Cap 3000 쇼핑몰',                  addr:'Cap 3000, 06700 Saint-Laurent-du-Var, France',                    cat:'쇼핑',        dur:'1시간', note:'니스 최대 쇼핑몰 | Cap 3000 대표와의 만남 & 쇼핑'},
+      {t:'place',time:'12:30', icon:'🍽️',  name:'코리안 스트릿 마켓 점심식사',         addr:'Korean Street Market, Nice, France',                              cat:'음식점'},
+      {t:'place',time:'14:00', icon:'🏨',  name:'아난타라 플라자 니스 호텔 체크인',     addr:'Anantara Plaza Nice Hotel, 12 Avenue de Verdun, 06000 Nice, France', cat:'숙소 ★★★★★'},
+      {t:'place',time:'14:30', icon:'🎉',  name:'니스 카니발 – 꽃들의 전쟁',         addr:'Promenade des Anglais, Nice, France',                             cat:'축제',        dur:'1시간 30분', note:'Batailles de Fleurs 프로그램 관람'},
+      {t:'place',time:'16:00', icon:'🏛️', name:'니스 구시가지 방문',                 addr:'Vieux-Nice, 06300 Nice, France',                                  cat:'관광',        dur:'1시간'},
+      {t:'trans', time:'17:00', icon:'🗺️', name:'자유 시간'},
+      {t:'place',time:'19:00', icon:'🍽️', name:'라 메종 드 마리 저녁식사',           addr:'La Maison de Marie, 5 Rue Masséna, 06000 Nice, France',            cat:'음식점',       dur:'1시간 30분'},
+      {t:'place',time:'20:30', icon:'🎆',  name:'니스 카니발 – 야간 퍼레이드',        addr:'Place Masséna, 06000 Nice, France',                               cat:'축제'},
+      {t:'place',time:'',      icon:'🏨',  name:'아난타라 플라자 니스 호텔',           addr:'Anantara Plaza Nice Hotel, 12 Avenue de Verdun, 06000 Nice, France', cat:'숙소 ★★★★★', hotel:true}
+    ],
+    [ // Day 4
+      {t:'trans',time:'09:15', icon:'🚶',  name:'니스역(Nice Ville)으로 도보 출발'},
+      {t:'trans',time:'09:45', icon:'🚆',  name:'망통행 기차 탑승',                   body:'Nice ZOU! 86019 → 망통 10:31 도착',                               dur:'46분'},
+      {t:'trans', time:'10:31', icon:'🤝',  name:'망통 도착 · 관광 담당자 미팅',                   body:'담당자: Joëlle Martin (조엘 마르탱)'},
+      {t:'place',time:'10:45', icon:'🍋',  name:'비오베 정원 감귤 조형물 전시 관람',   addr:'Jardins Biovès, Avenue Boyer, 06500 Menton, France',               cat:'정원/전시',    note:'대형 감귤 조형물 전시 | 난초 전시 및 겨울 정원 관람'},
+      {t:'place',time:'12:30', icon:'🍽️',  name:'카페 데 스포츠 점심식사',             addr:'Café des Sports, Casino de Menton, 06500 Menton, France',          cat:'음식점',       dur:'2시간'},
+      {t:'place',time:'14:30', icon:'🥁',  name:'금빛 과일 퍼레이드 관람',             addr:'Avenue Boyer, 06500 Menton, France',                              cat:'축제',        dur:'1시간 19분'},
+      {t:'trans',time:'15:49', icon:'🚆',  name:'니스행 기차 탑승',                   body:'ZOU! 881242 → 니스 16:26 도착',                                   dur:'37분'},
+      {t:'trans', time:'16:30', icon:'🗺️',  name:'니스 복귀 후 자유 시간'},
+      {t:'place',time:'19:00', icon:'🍽️', name:'씬 바이 올리비에 저녁식사',           addr:'Seen by Olivier, Anantara Plaza Nice Hotel, 12 Avenue de Verdun, 06000 Nice, France', cat:'음식점'},
+      {t:'place',time:'22:45', icon:'🎆',  name:'니스 카니발 폐막식 관람',             addr:'Place Masséna, 06000 Nice, France',                               cat:'축제'},
+      {t:'place',time:'',      icon:'🏨',  name:'아난타라 플라자 니스 호텔',           addr:'Anantara Plaza Nice Hotel, 12 Avenue de Verdun, 06000 Nice, France', cat:'숙소 ★★★★★', hotel:true}
+    ],
+    [ // Day 5
+      {t:'memo', time:'',      name:'호텔 체크아웃'},
+      {t:'trans',time:'07:00', icon:'🚗',  name:'니스 코트다쥐르 공항으로 출발',        body:'담당 운전기사와 만남 후 출발'},
+      {t:'trans',time:'09:35', icon:'✈️',  name:'니스 → 파리 샤를드골 출발',          body:'에어프랑스 AF7301편',                                               dur:'1시간 40분'},
+      {t:'trans',time:'11:15', icon:'📍',  name:'파리 샤를드골 공항 도착',             body:'환승 대기'},
+      {t:'trans',time:'14:15', icon:'✈️',  name:'파리 → 서울 인천 출발',              body:'에어프랑스 AF264편',                                                dur:'약 11시간'},
+      {t:'trans',time:'', icon:'📍',  name:'인천공항 도착', body:'한국시간 3월 3일 오전 10시 도착'}
+    ]
+  ]
+};
+
+var KR = ['일','월','화','수','목','금','토'];
+var cur = 0;
+
+function getDays() {
+  var out=[], s=new Date(SCH.start), e=new Date(SCH.end);
+  for(var d=new Date(s);d<=e;d.setDate(d.getDate()+1)) out.push(new Date(d));
+  return out;
+}
+
+function go(i) {
+  cur = i;
+  document.querySelectorAll('.tab').forEach(function(el,j){el.classList.toggle('on',j===i);});
+  document.querySelectorAll('.day').forEach(function(el,j){el.classList.toggle('on',j===i);});
+  document.querySelectorAll('.tab')[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+}
+
+
+function card(item, di, ii) {
+  var isH = item.hotel || (item.cat && item.cat.indexOf('숙소')>=0 && (item.t==='place'));
+  var showTime = item.time && item.time !== '';
+  var ts = showTime ? item.time : '';
+
+  // MEMO
+  if(item.t === 'memo') {
+    return '<div class="row"><div class="tc"><div class="tt">'+ts+'</div><div class="dot memo"></div></div>'
+      +'<div class="cc"><div class="mc">'
+      +'<div class="mh"><div class="mt2">'+item.name+'</div></div>'
+      +(item.body ? '<div class="mb2">'+item.body+'</div>' : '')
+      +'</div></div></div>';
+  }
+
+  // TRANS
+  if(item.t === 'trans') {
+    var mtg = item.icon === '🤝';
+    return '<div class="row"><div class="tc"><div class="tt">'+ts+'</div><div class="dot trans"></div></div>'
+      +'<div class="cc"><div class="trc">'
+      +'<div class="tri'+(mtg?' mt':'')+'">'+item.icon+'</div>'
+      +'<div style="flex:1"><div class="trn">'+item.name+'</div>'
+      +(item.body ? '<div class="trd">'+item.body+'</div>' : '')
+      +'</div>'
+      +(item.dur ? '<div class="trdur">'+item.dur+'</div>' : '')
+      +'</div></div></div>';
+  }
+
+  // PLACE
+  if(item.t === 'place') {
+    var q = encodeURIComponent((item.name||'')+(item.addr?' '+item.addr:''));
+    var ml = 'https://www.google.com/maps/search/?api=1&query='+q;
+    var iid = 'map'+di+'_'+ii;
+    var nomap = !isH;
+    var isEvent = (item.icon === '🤝' || item.icon === '🗺️');
+
+    var hdr;
+    if(nomap) {
+      hdr = '<div class="nh'+(isH?' hotel':'')+'">'
+        +'<div class="nc"><span class="nc-em">'+(item.icon||'📍')+'</span>'
+        +'<span class="nc-txt'+(isH?' hotel':'')+'">'+(item.cat||'장소')+'</span></div>'
+        +(isEvent ? '' : '<a class="nb'+(isH?' hotel':'')+'" href="'+ml+'" target="_blank">🗺 구글맵 열기</a>')
+        +'</div>';
+    } else {
+      var ms = 'https://maps.google.com/maps?q='+q+'&output=embed&hl=ko&z=16';
+      hdr = '<div class="mw">'
+        +'<div class="ml" id="ld'+iid+'"><div class="ms"></div><div class="mlt">지도 불러오는 중...</div></div>'
+        +'<iframe src="'+ms+'" loading="lazy" style="opacity:0;transition:opacity .5s;width:100%;height:100%;border:none;display:block;" onload="this.style.opacity=1;var l=document.getElementById(\'ld'+iid+'\');if(l)l.style.display=\'none\';"></iframe>'
+        +'<div class="mf"><div class="mb">'+(item.icon||'📍')+' '+(item.cat||'장소')+'</div>'
+        +'<a class="mo" href="'+ml+'" target="_blank">🗺 구글맵 열기</a></div>'
+        +'</div>';
+    }
+
+    var dotC = isH ? ' hotel' : '';
+    return '<div class="row"><div class="tc"><div class="tt">'+ts+'</div><div class="dot'+dotC+'"></div></div>'
+      +'<div class="cc"><div class="pc'+(isH?' hotel':'')+'">'
+      +hdr
+      +'<div class="cb"><div class="cn">'+item.name+'</div>'
+      +(item.addr ? '<div class="ca">📌 '+item.addr+'</div>' : '')
+      +(item.dur||item.cost ? '<div class="cm">'+(item.dur?'<div class="chip">⏱ '+item.dur+'</div>':'')+(item.cost?'<div class="chip">💰 '+item.cost+'</div>':'')+'</div>' : '')
+      +(item.note ? '<div class="cnote">'+item.note+'</div>' : '')
+      +'</div></div></div></div>';
+  }
+  return '';
+}
+
+function init() {
+  var days = getDays();
+  // Tabs
+  var th = '';
+  days.forEach(function(d,i){
+    th += '<button class="tab'+(i===0?' on':'')+'" onclick="go('+i+')">'
+      +'<div class="dn">Day '+(i+1)+'</div>'
+      +'<div class="dl">'+KR[d.getDay()]+'</div>'
+      +'<div class="dd">'+(d.getMonth()+1)+'/'+(d.getDate())+'</div>'
+      +'</button>';
+  });
+  document.getElementById('tabs').innerHTML = th;
+
+  // Days
+  var mh = '';
+  days.forEach(function(d,i){
+    var items = SCH.days[i] || [];
+    mh += '<div class="day'+(i===0?' on':'')+'">';
+    mh += '<div class="dh"><div class="badge">Day '+(i+1)+'</div>'
+      +'<div class="ddate">'+d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'})+'</div></div>';
+    mh += '<div class="tl">';
+    if(items.length) {
+      mh += '<div class="tl-line"></div>';
+      items.forEach(function(item,j){ mh += card(item,i,j); });
+    }
+    mh += '</div></div>';
+  });
+  document.getElementById('main').innerHTML = mh;
+}
+
+init();
+// show day tabs on init
+document.getElementById("tabs").style.display="flex";
+
+function navGo(page) {
+  document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('nav-'+page).classList.add('on');
+
+  // 일정 헤더 탭 표시 여부
+  document.getElementById('tabs').style.display = page === 'sch' ? 'flex' : 'none';
+
+  // 페이지 전환
+  document.getElementById('main').style.display = page === 'sch' ? 'block' : 'none';
+  var pages = ['contacts','info'];
+  pages.forEach(function(p){
+    document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1)).style.display = p === page ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
