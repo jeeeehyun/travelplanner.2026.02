@@ -101,6 +101,14 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .trd{font-size:11px;color:var(--text-sub);margin-top:2px}
 .trdur{font-size:12px;font-weight:700;color:var(--green);font-family:'DM Sans',sans-serif}
 
+/* EVENT (trans 레이아웃 + place 색상) */
+.evc{background:var(--card);border-radius:var(--rs);padding:12px 14px;border:1px solid #DBEAFE;display:flex;align-items:center;gap:10px}
+.evi{width:36px;height:36px;border-radius:10px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.evi.meet{background:#EFF6FF}
+.evn{font-size:13px;font-weight:600;color:var(--text)}
+.evd{font-size:11px;color:var(--text-sub);margin-top:2px}
+.dot.event{border-color:#00C2FF}
+
 
 /* CONTACT DETAIL */
 .contact-card{align-items:flex-start}
@@ -160,6 +168,38 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .info-label{font-size:11px;font-weight:700;color:var(--primary);min-width:44px;flex-shrink:0;padding-top:1px}
 .info-val{font-size:13px;color:var(--text);line-height:1.5}
 .info-item2{font-size:13px;color:var(--text);line-height:1.6;margin-bottom:6px;padding-left:4px}
+
+/* SNS TAGS */
+.sns-section-label{font-size:11px;font-weight:700;color:var(--text-sub);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.sns-tag-group{display:flex;flex-wrap:wrap;gap:6px}
+.sns-tag{display:inline-flex;align-items:center;border-radius:20px;font-size:12px;font-weight:600;padding:4px 10px;text-decoration:none;cursor:pointer}
+.sns-tag.account{background:#EFF6FF;color:#2563EB}
+.sns-tag.hash{background:#F0FDF4;color:#16A34A}
+.sns-divider{height:1px;background:var(--border);margin:14px 0}
+.sns-city-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sns-city-label{font-size:12px;font-weight:600;color:var(--text);min-width:52px}
+.sns-note{margin-top:14px;font-size:11px;color:var(--text-light);line-height:1.5;border-top:1px solid var(--border);padding-top:10px}
+
+/* SNS CHIPS ON CARDS */
+.card-sns{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.card-sns a,.card-sns span{font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;text-decoration:none}
+.card-sns a{background:#EFF6FF;color:#2563EB}
+.card-sns span{background:#F0FDF4;color:#16A34A}
+
+/* QUICK LINKS */
+.quick-links-section{margin-bottom:20px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick-card{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:14px 8px;box-shadow:var(--shadow);text-decoration:none;cursor:pointer;transition:transform .15s}
+.quick-card:active{transform:scale(.95)}
+.quick-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.quick-label{font-size:11px;font-weight:700;color:var(--text);text-align:center;line-height:1.3}
+
+/* TICKET */
+.ticket-item{background:var(--bg);border-radius:12px;padding:14px;margin-bottom:10px}
+.ticket-flight{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.ticket-route{color:var(--primary)}
+.ticket-info{font-size:12px;color:var(--text-sub);margin-bottom:10px}
+.ticket-btn{display:inline-block;background:var(--primary);color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:20px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -232,6 +272,74 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 <div class="page" id="pageInfo" style="display:none;padding:16px 16px 80px;">
   <div class="page-title">안내사항</div>
 
+  <!-- 빠른 링크 섹션 -->
+  <div class="quick-links-section">
+    <div class="contact-section-title">바로가기</div>
+    <div class="quick-grid">
+
+      <a class="quick-card" href="https://kr-res.france.fr/Programme_PACA_2026.02.pdf" target="_blank">
+        <div class="quick-icon" style="background:#EFF6FF;">📅</div>
+        <div class="quick-label">일정표</div>
+      </a>
+
+      <a class="quick-card" id="ticketBtn" href="#" onclick="showTicketModal();return false;">
+        <div class="quick-icon" style="background:#FFF7ED;">🎫</div>
+        <div class="quick-label">E-Ticket</div>
+      </a>
+
+      <a class="quick-card" href="https://shorturl.at/DgPT5" target="_blank">
+        <div class="quick-icon" style="background:#F0FDF4;">📆</div>
+        <div class="quick-label">구글 캘린더</div>
+      </a>
+
+      <a class="quick-card" href="https://maps.app.goo.gl/6kDnnshjDY3SsNNH6" target="_blank">
+        <div class="quick-icon" style="background:#FFF1F2;">🗺️</div>
+        <div class="quick-label">공유 지도</div>
+      </a>
+
+    </div>
+  </div>
+
+
+  <div class="info-card">
+    <div class="info-card-header">📱 SNS 태그 안내</div>
+
+    <div class="sns-section-label">전 일정 필수 태그</div>
+    <div class="sns-tag-group">
+      <a class="sns-tag account" href="https://www.instagram.com/visitcotedazur" target="_blank">@visitcotedazur</a>
+      <a class="sns-tag account" href="https://www.instagram.com/explorefrance" target="_blank">@explorefrance</a>
+    </div>
+    <div class="sns-tag-group" style="margin-top:8px;">
+      <span class="sns-tag hash">#프랑스</span>
+      <span class="sns-tag hash">#남프랑스</span>
+      <span class="sns-tag hash">#cotedazurfrance</span>
+      <span class="sns-tag hash">#explorefrance</span>
+    </div>
+
+    <div class="sns-divider"></div>
+
+    <div class="sns-section-label">도시별 계정</div>
+    <div class="sns-city-row">
+      <div class="sns-city-label">칸 Cannes </div>
+      <a class="sns-tag account" href="https://www.instagram.com/cannesfrance" target="_blank">@cannesfrance</a>
+    </div>
+    <div class="sns-city-row">
+      <div class="sns-city-label">앙티브 Antibes </div>
+      <a class="sns-tag account" href="https://www.instagram.com/antibestourisme" target="_blank">@antibestourisme</a>
+    </div>
+    <div class="sns-city-row">
+      <div class="sns-city-label">니스 Nice </div>
+      <a class="sns-tag account" href="https://www.instagram.com/explorenicecotedazur" target="_blank">@explorenicecotedazur</a>
+    </div>
+    <div class="sns-city-row">
+      <div class="sns-city-label">망통 Menton </div>
+      <a class="sns-tag account" href="https://www.instagram.com/mentonrivieramerveilles" target="_blank">@mentonrivieramerveilles</a>
+    </div>
+
+    <div class="sns-note">일정별 연관 계정 및 해시태그는 각 일정 카드에도 표시됩니다.</div>
+  </div>
+
+
   <div class="info-card">
     <div class="info-card-header">✈️ 항공편</div>
     <div class="info-flight-row">
@@ -257,13 +365,6 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
     <div class="info-item"><span class="info-label">2/28<br>–<br>3/1</span><span class="info-val">Anantara Plaza Nice Hotel ★★★★★<br><span style="font-size:11px;color:var(--text-sub)">12 Avenue de Verdun, Nice</span></span></div>
   </div>
 
-  <div class="info-card">
-    <div class="info-card-header">📱 해시태그 정리</div>
-    <div class="link-item"><a href="https://www.instagram.com/cannesfrance" target="_blank">📸 @cannesfrance</a></div>
-    <div class="link-item"><a href="https://www.instagram.com/antibestourisme" target="_blank">📸 @antibestourisme</a></div>
-    <div class="link-item"><a href="https://www.instagram.com/explorenicecotedazur" target="_blank">📸 @explorenicecotedazur</a></div>
-    <div class="link-item"><a href="http://www.koreanstreetmarket.fr" target="_blank">🍜 Korean Street Market</a></div>
-  </div>
 </div>
 
 <!-- 하단 네비게이션 -->
@@ -297,53 +398,53 @@ var SCH = {
     ],
     [ // Day 2
       {t:'memo', time:'',      name:'호텔 체크아웃',                           body:'짐은 리셉션에 보관 후 일정 진행'},
-      {t:'trans',time:'09:00', icon:'🤝',  name:'메리어트 호텔 미팅 & 호텔 투어',     body:'담당자: Marie Charlotte Guilbaut (마리 샤를로트 지보)'},
-      {t:'trans',time:'10:00', icon:'🤝',  name:'칸 시청 홍보 담당자 미팅',           body:'호텔 로비 집합 후 도보 이동 <br> 담당자: Selda Aktas (셀다 악타)'},
-      {t:'trans',time:'',      icon:'🗺️', name:'칸 구시가지 탐방 시작',              body:'담당자와 함께 구시가지 투어'},
+      {t:'event',time:'09:00', icon:'🤝',  name:'메리어트 호텔 미팅 & 호텔 투어',     body:'담당자: Marie Charlotte Guilbaut (마리 샤를로트 지보)'},
+      {t:'event',time:'10:00', icon:'🤝',  name:'호텔 로비에서 칸 시청 홍보 담당자 미팅',           body:'담당자: Selda Aktas (셀다 악타)'},
+      {t:'event',time:'',      icon:'🗺️', name:'칸 구시가지 탐방 시작',              body:'담당자와 함께 구시가지 투어'},
       {t:'place',time:'',      icon:'🎨',  name:'말메종 현대아트센터  (La Malmaison)',                addr:'La Malmaison, 47 La Croisette, 06400 Cannes, France',              cat:'문화・예술'},
       {t:'place',time:'',      icon:'🌍',  name:'세계 탐험 박물관  (Musée des Explorations du Monde)',                   addr:'Musée des Explorations du Monde, Place de la Castre, 06400 Cannes, France', cat:'박물관'},
       {t:'place',time:'',      icon:'🎨',  name:'쉬케 데 아티스트 (Suquet des Artistes)', addr:'7 Rue du Suquet, 06400 Cannes, France',                   cat:'문화・예술'},
-      {t:'trans',time:'12:30', icon:'🍽️', name:'칸 구시가지 점심식사',               addr:'Le Suquet, 06400 Cannes, France',                                 cat:'음식점'},
+      {t:'event',time:'12:30', icon:'🍽️', name:'칸 구시가지 점심식사',               addr:'Le Suquet, 06400 Cannes, France',                                 cat:'음식점'},
       {t:'trans',time:'14:00', icon:'🚗',  name:'앙티브 주앙레팽으로 이동',            body:'운전기사와 만남 후 출발',                        dur:'약 30분'},
       {t:'place',time:'14:30', icon:'🏨',  name:'호텔 라 빌라 포르 드 앙티브 & 스파', addr:"La Villa Porte d'Antibes, Antibes, France",              cat:'숙소 ★★★★'},
-      {t:'trans',time:'15:00', icon:'🤝',  name:'앙티브 관광 안내사무소 담당자 미팅',   body:'호텔 로비 집합 후 다음 목적지까지 도보 이동'},
+      {t:'event',time:'15:00', icon:'🤝',  name:'앙티브 관광 안내사무소 담당자 미팅',   body:'호텔 로비 집합 후 다음 목적지까지 도보 이동'},
       {t:'trans',time:'',      icon:'🗺️', name:'앙티브 구시가지 탐방 시작',           body:'보방 항구, 바다 절경 성곽길, 사프라니에 자유 지구 골목 탐방 | 수제 제본공방 아틀리에 플리에(Atelier Plié) 방문'},
-      {t:'place',time:'16:45', icon:'🖼️', name:'피카소 미술관 가이드 투어',           addr:'Musée Picasso, Place Mariéjol, 06600 Antibes, France',             cat:'박물관',      dur:'1시간', note:'백팩 반입 금지 | 피카소가 1946년 가을 그리말디 성에서 작업, 현재 미술관으로 운영'},
+      {t:'place',time:'16:45', icon:'🖼️', name:'피카소 미술관 가이드 투어',           addr:'Musée Picasso, Place Mariéjol, 06600 Antibes, France',             cat:'박물관',      dur:'1시간', note:'⚠️ 백팩 반입 금지'},
       {t:'place',time:'17:45', icon:'🛠️', name:'카즈메이트 드 라 크레아시옹',         addr:'Casemates de la Création, 24 Bd d\'Aguillon, 06600 Antibes, France', cat:'갤러리/공방', dur:'30분', note:'시립 갤러리 | 화가·도예가·판화·유리공예 장인 작업실 운영'},
       {t:'memo', time:'18:15', name:'호텔 복귀 및 자유 시간'},
-      {t:'trans',time:'19:20', icon:'🤝',  name:'루시 하워드 담당자와 만남',           body:'로비에서 집합 후 도보 이동'},
+      {t:'event',time:'19:20', icon:'🤝',  name:'루시 하워드 담당자와 만남',           body:'로비에서 집합 후 도보 이동'},
       {t:'place',time:'19:30', icon:'🍽️',  name:'페르니 (FERNI) 저녁식사',           addr:'FERNI, Antibes, France',                                          cat:'음식점',       },
       {t:'place',time:'',      icon:'🏨',  name:'라 빌라 포르 드 앙티브 & 스파',      addr:"La Villa Porte d'Antibes, Antibes, France",                       cat:'숙소 ★★★★',   hotel:true}
     ],
     [ // Day 3
-      {t:'memo', time:'',      name:'호텔 체크아웃',                           body:'짐은 호텔 리셉션에 보관'},
-      {t:'trans', time:'',     icon:'🗺️', name:'앙티브 마세나 광장 프로방스 재래시장 자유 방문', body:'호텔에서 도보 10분 | 가이드 없음 | 현지인과 관광객 모두에게 사랑받는 프로방스식 전통 시장'},
+      {t:'memo', time:'',      name:'호텔 체크아웃',                           body:'짐은 리셉션에 보관 후 일정 진행'},
+      {t:'event', time:'',     icon:'🗺️', name:'마세나 광장 프로방스 재래시장 자유 방문', body:'호텔에서 도보 10분 | 가이드 없음 | 현지인과 관광객 모두에게 사랑받는 프로방스식 전통 시장'},
       {t:'trans',time:'11:00', icon:'🚗',  name:'니스로 이동',                       body:'호텔 앞 픽업 | ⚠️ 택스리펀 여권 실물 챙기기', dur:'약 30분'},
-      {t:'place',time:'11:30', icon:'🛍️', name:'Cap 3000 쇼핑몰',                  addr:'Cap 3000, 06700 Saint-Laurent-du-Var, France',                    cat:'쇼핑',        dur:'1시간', note:'니스 최대 쇼핑몰 | Cap 3000 대표와의 만남 & 쇼핑'},
+      {t:'place',time:'11:30', icon:'🛍️', name:'Cap 3000 쇼핑몰',                  addr:'Cap 3000, 06700 Saint-Laurent-du-Var, France',                    cat:'쇼핑',        dur:'1시간', note:'니스 최대 쇼핑몰 | Cap 3000 대표와의 만남 & 자유시간'},
       {t:'place',time:'12:30', icon:'🍽️',  name:'코리안 스트릿 마켓 점심식사',         addr:'Korean Street Market, Nice, France',                              cat:'음식점'},
       {t:'place',time:'14:00', icon:'🏨',  name:'아난타라 플라자 니스 호텔 체크인',     addr:'Anantara Plaza Nice Hotel, 12 Avenue de Verdun, 06000 Nice, France', cat:'숙소 ★★★★★'},
       {t:'place',time:'14:30', icon:'🎉',  name:'니스 카니발 – 꽃들의 전쟁',         addr:'Promenade des Anglais, Nice, France',                             cat:'축제',        dur:'1시간 30분', note:'Batailles de Fleurs 프로그램 관람'},
       {t:'place',time:'16:00', icon:'🏛️', name:'니스 구시가지 방문',                 addr:'Vieux-Nice, 06300 Nice, France',                                  cat:'관광',        dur:'1시간'},
-      {t:'trans', time:'17:00', icon:'🗺️', name:'자유 시간'},
+      {t:'event', time:'17:00', icon:'🗺️', name:'자유 시간'},
       {t:'place',time:'19:00', icon:'🍽️', name:'라 메종 드 마리 저녁식사',           addr:'La Maison de Marie, 5 Rue Masséna, 06000 Nice, France',            cat:'음식점',       dur:'1시간 30분'},
-      {t:'place',time:'20:30', icon:'🎆',  name:'니스 카니발 – 야간 퍼레이드',        addr:'Place Masséna, 06000 Nice, France',                               cat:'축제'},
+      {t:'place',time:'20:30', icon:'🎉',  name:'니스 카니발 – 야간 퍼레이드',        addr:'Place Masséna, 06000 Nice, France',                               cat:'축제'},
       {t:'place',time:'',      icon:'🏨',  name:'아난타라 플라자 니스 호텔',           addr:'Anantara Plaza Nice Hotel, 12 Avenue de Verdun, 06000 Nice, France', cat:'숙소 ★★★★★', hotel:true}
     ],
     [ // Day 4
       {t:'trans',time:'09:15', icon:'🚶',  name:'니스역(Nice Ville)으로 도보 출발'},
       {t:'trans',time:'09:45', icon:'🚆',  name:'망통행 기차 탑승',                   body:'Nice ZOU! 86019 → 망통 10:31 도착',                               dur:'46분'},
-      {t:'trans', time:'10:31', icon:'🤝',  name:'망통 도착 · 관광 담당자 미팅',                   body:'담당자: Joëlle Martin (조엘 마르탱)'},
+      {t:'event', time:'10:31', icon:'🤝',  name:'망통 도착 · 관광 담당자 미팅',                   body:'담당자: Joëlle Martin (조엘 마르탱)'},
       {t:'place',time:'10:45', icon:'🍋',  name:'비오베 정원 감귤 조형물 전시 관람',   addr:'Jardins Biovès, Avenue Boyer, 06500 Menton, France',               cat:'정원/전시',    note:'대형 감귤 조형물 전시 | 난초 전시 및 겨울 정원 관람'},
       {t:'place',time:'12:30', icon:'🍽️',  name:'카페 데 스포츠 점심식사',             addr:'Café des Sports, Casino de Menton, 06500 Menton, France',          cat:'음식점',       dur:'2시간'},
-      {t:'place',time:'14:30', icon:'🥁',  name:'금빛 과일 퍼레이드 관람',             addr:'Avenue Boyer, 06500 Menton, France',                              cat:'축제',        dur:'1시간 19분'},
+      {t:'place',time:'14:30', icon:'🍋',  name:'금빛 과일 퍼레이드 관람',             addr:'Avenue Boyer, 06500 Menton, France',                              cat:'축제',        dur:'1시간 19분'},
       {t:'trans',time:'15:49', icon:'🚆',  name:'니스행 기차 탑승',                   body:'ZOU! 881242 → 니스 16:26 도착',                                   dur:'37분'},
-      {t:'trans', time:'16:30', icon:'🗺️',  name:'니스 복귀 후 자유 시간'},
+      {t:'event', time:'16:30', icon:'🗺️',  name:'니스 복귀 후 자유 시간'},
       {t:'place',time:'19:00', icon:'🍽️', name:'씬 바이 올리비에 저녁식사',           addr:'Seen by Olivier, Anantara Plaza Nice Hotel, 12 Avenue de Verdun, 06000 Nice, France', cat:'음식점'},
-      {t:'place',time:'22:45', icon:'🎆',  name:'니스 카니발 폐막식 관람',             addr:'Place Masséna, 06000 Nice, France',                               cat:'축제'},
+      {t:'place',time:'22:45', icon:'🎉',  name:'니스 카니발 폐막식 관람',             addr:'Place Masséna, 06000 Nice, France',                               cat:'축제'},
       {t:'place',time:'',      icon:'🏨',  name:'아난타라 플라자 니스 호텔',           addr:'Anantara Plaza Nice Hotel, 12 Avenue de Verdun, 06000 Nice, France', cat:'숙소 ★★★★★', hotel:true}
     ],
     [ // Day 5
-      {t:'memo', time:'',      name:'호텔 체크아웃'},
+      {t:'memo', time:'',      name:'호텔 체크아웃', body:'⚠️ 놓고가는 짐은 없는지 꼼꼼하게 확인하세요!'},
       {t:'trans',time:'07:00', icon:'🚗',  name:'니스 코트다쥐르 공항으로 출발',        body:'담당 운전기사와 만남 후 출발'},
       {t:'trans',time:'09:35', icon:'✈️',  name:'니스 → 파리 샤를드골 출발',          body:'에어프랑스 AF7301편',                                               dur:'1시간 40분'},
       {t:'trans',time:'11:15', icon:'📍',  name:'파리 샤를드골 공항 도착',             body:'환승 대기'},
@@ -397,6 +498,19 @@ function card(item, di, ii) {
       +'</div></div></div>';
   }
 
+  // EVENT (trans 레이아웃 + 파란 place 색상)
+  if(item.t === 'event') {
+    var isMeet = item.icon === '🤝';
+    return '<div class="row"><div class="tc"><div class="tt">'+ts+'</div><div class="dot event"></div></div>'
+      +'<div class="cc"><div class="evc">'
+      +'<div class="evi'+(isMeet?' meet':'')+'">'+item.icon+'</div>'
+      +'<div style="flex:1"><div class="evn">'+item.name+'</div>'
+      +(item.body ? '<div class="evd">'+item.body+'</div>' : '')
+      +'</div>'
+      +(item.dur ? '<div class="trdur">'+item.dur+'</div>' : '')
+      +'</div></div></div>';
+  }
+
   // PLACE
   if(item.t === 'place') {
     var q = encodeURIComponent((item.name||'')+(item.addr?' '+item.addr:''));
@@ -430,9 +544,23 @@ function card(item, di, ii) {
       +(item.addr ? '<div class="ca">📌 '+item.addr+'</div>' : '')
       +(item.dur||item.cost ? '<div class="cm">'+(item.dur?'<div class="chip">⏱ '+item.dur+'</div>':'')+(item.cost?'<div class="chip">💰 '+item.cost+'</div>':'')+'</div>' : '')
       +(item.note ? '<div class="cnote">'+item.note+'</div>' : '')
+      +(item.sns ? renderSNS(item.sns) : '')
       +'</div></div></div></div>';
   }
   return '';
+}
+
+function renderSNS(sns) {
+  if (!sns) return '';
+  var html = '<div class="card-sns">';
+  (sns.accounts||[]).forEach(function(a){
+    html += '<a href="https://www.instagram.com/'+a.replace('@','')+'" target="_blank">'+a+'</a>';
+  });
+  (sns.tags||[]).forEach(function(t){
+    html += '<span>'+t+'</span>';
+  });
+  html += '</div>';
+  return html;
 }
 
 function init() {
@@ -483,6 +611,49 @@ function navGo(page) {
     document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1)).style.display = p === page ? 'block' : 'none';
   });
 }
+
+function showTicketModal() {
+  var m = document.getElementById('ticketModal');
+  m.style.display = 'flex';
+}
+function hideTicketModal() {
+  document.getElementById('ticketModal').style.display = 'none';
+}
 </script>
+
+<!-- E-TICKET MODAL 
+<div id="ticketModal" onclick="if(event.target===this)hideTicketModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;align-items:flex-end;justify-content:center;">
+  <div style="background:#fff;border-radius:20px 20px 0 0;padding:24px 20px 40px;width:100%;max-width:430px;max-height:80vh;overflow-y:auto;">
+    <div style="width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px;"></div>
+    <div style="font-size:18px;font-weight:900;margin-bottom:16px;">🎫 E-Ticket</div>
+    <div style="font-size:13px;color:var(--text-sub);margin-bottom:20px;line-height:1.6;">항공권 e-티켓을 아래에서 확인하세요. 공항 체크인 시 화면 제시 또는 프린트하여 지참하세요.</div>
+
+    <div class="ticket-item">
+      <div class="ticket-flight">✈️ AF267 &nbsp;<span class="ticket-route">인천 → 파리</span></div>
+      <div class="ticket-info">2026.02.26 &nbsp;·&nbsp; 12:40 출발</div>
+      <a class="ticket-btn" href="#" target="_blank">티켓 보기</a>
+    </div>
+
+    <div class="ticket-item">
+      <div class="ticket-flight">✈️ AF7312 &nbsp;<span class="ticket-route">파리 → 니스</span></div>
+      <div class="ticket-info">2026.02.26 &nbsp;·&nbsp; 21:00 출발</div>
+      <a class="ticket-btn" href="#" target="_blank">티켓 보기</a>
+    </div>
+
+    <div class="ticket-item" style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px;">
+      <div class="ticket-flight">✈️ AF7301 &nbsp;<span class="ticket-route">니스 → 파리</span></div>
+      <div class="ticket-info">2026.03.02 &nbsp;·&nbsp; 09:35 출발</div>
+      <a class="ticket-btn" href="#" target="_blank">티켓 보기</a>
+    </div>
+
+    <div class="ticket-item">
+      <div class="ticket-flight">✈️ AF264 &nbsp;<span class="ticket-route">파리 → 인천</span></div>
+      <div class="ticket-info">2026.03.02 &nbsp;·&nbsp; 14:15 출발</div>
+      <a class="ticket-btn" href="#" target="_blank">티켓 보기</a>
+    </div>
+
+    <button onclick="hideTicketModal()" style="width:100%;margin-top:20px;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;font-family:'Noto Sans KR',sans-serif;cursor:pointer;">닫기</button>
+  </div> -->
+</div>
 </body>
 </html>
